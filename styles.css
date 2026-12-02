@@ -1,370 +1,447 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+    --ink: #132d41;
+    --muted: #47596a;
+    --blue: #225e8c;
+    --line: #dce5ed;
+    --content-width: 75rem;
+    --header-height: 73px;
+    --gutter: clamp(16px, 4vw, 40px);
 }
 
-body {
-  font-family: Arial, sans-serif;
+* {
+    box-sizing: border-box;
 }
 
 html {
-  scroll-padding-top: 100px;
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 5px 50px 0px 25px;
-    background: white;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    position: fixed;
+main section[id] {
+    scroll-margin-top: 130px;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: #fff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1, h2 {
+    letter-spacing: .015em;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
+}
+
+.container,
+.header-inner {
+    width: min(var(--content-width), calc(100% - var(--gutter) - var(--gutter)));
+    margin-inline: auto;
+}
+
+.site-header {
+    position: sticky;
     top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: calc(var(--header-height) - 1px);
+}
+
+.logo {
+    display: block;
 }
 
 .sot {
-    height: 90px;
+    display: block;
     width: auto;
-}
-
-h2 {
-  text-align: center;
-  font-size: 32px;
-}
-
-.container {
-  padding: 35px;
-}
-
-.hero-container {
-  padding: 90px;
+    height: 65px;
 }
 
 #nav-bar {
     display: flex;
-    gap: 30px;
+    align-items: center;
+    gap: clamp(12px, 3vw, 36px);
 }
 
 .nav-link {
+    color: var(--ink);
+    font-size: .9375rem;
+    font-weight: 600;
     text-decoration: none;
-    color: #333;
-    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .hero {
-    padding-top: 100px; /* Space for fixed header */
+    padding-block: clamp(16px, 3vw, 34px);
 }
 
-
-.brand-logos{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
-  flex-wrap: wrap;
-}
-
-.logo-honda {
-  height: 80px;
-  width: auto;
-}
-
-.logo-yamaha {
-  height: 150px;
-  width: auto;
-}
-
-.logo-bajaj {
-  height: 64px;
-  width: auto;
-}
-
-.logo-kawasaki {
-  height:100px;
-  width: auto;
-}
-
-.logo-suzuki {
-  height: 70px;
-  width: auto;
-}
-
-.products {
-  background: #f8f9fa;
-}
-
-.products h2 {
-  text-align: center;
-  font-size: 2rem;
-  margin-bottom: 50px;
-  color:  #333;
-}
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 30px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-  .product-item {
-    background: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    text-align: center;
-    transition: transform 0.3s;
-}
-
-.product-item:hover {
-    transform: translateY(-5px);
-}
-
-.product-item h3 {
-    font-size: 1.3rem;
-    margin-bottom: 15px;
-    color: #2E6AA1;
-}
-
-.product-item p {
-  color: #666;
-  line-height: 1.6;
-}
-
-* CONTACT SECTION */
-.contact {
-    padding: 80px 20px;
-    background: white;
-}
-
-.contact h2 {
-    text-align: center;
-    font-size: 2rem;
-    margin-bottom: 50px;
-    color: #333;
-}
-
-.contact-info {
-    display: flex;
-    justify-content: center;
-    gap: 50px;
-    flex-wrap: wrap;
-    margin-top: 50px;
-    margin-bottom: 50px;
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-
-
-.info-item {
-    text-align: center;
-    flex: 1;
-    min-width: 200px;
-}
-
-.info-item h3 {
-    font-size: 1.3rem;
-    margin-bottom: 15px;
-    color: #2E6AA1;
-}
-
-.info-item p {
-    color: #666;
-    line-height: 1.8;
-}
-
-.info-item a {
-    color: #2E6AA1;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.info-item a:hover {
-    text-decoration: underline;
-}
-
-/* MAP */
-.map {
-    max-width: 768px;
-    margin: 0 auto 50px;
-    border-radius: 10px;
+.hero-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
     overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 18px;
+    background: #102d43;
+    color: #fff;
 }
 
-/* CONTACT BUTTONS */
-.contact-buttons {
-    text-align: center;
+.hero-copy {
+    align-self: center;
+    padding: clamp(28px, 4.2vw, 56px);
+}
+
+.hero h1 {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1.08;
+    text-wrap: balance;
+}
+
+.hero h1 span {
+    display: block;
+    margin-top: 8px;
+    color: #c8e2ef;
+    font-size: .57em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+}
+
+.hero-description {
+    max-width: 37ch;
+    margin-top: 20px;
+    color: #e2ebf2;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.hero-actions {
     display: flex;
-    justify-content: center;
-    gap: 20px;
+    align-items: center;
     flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-top: 24px;
 }
 
 .btn {
-    display: inline-block;
-    padding: 15px 30px;
-    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
     text-decoration: none;
-    font-weight: bold;
-    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+.nav-message {
+    min-height: 38px;
+    padding: 6px 12px;
+    white-space: nowrap;
 }
 
-.btn-facebook {
-    background: #1877F2;
-    color: white;
+.btn-inquiry {
+    background: #c02731;
+    color: #fff;
 }
 
-.btn-directions {
-    background: #34A853;
-    color: white;
+.btn-inquiry:hover {
+    background: #a91f28;
+}
+
+.hero-location {
+    color: #e2ebf2;
+    font-size: .875rem;
+    font-weight: 600;
+    text-underline-offset: 4px;
+}
+
+.hero-location:hover {
+    color: #fff;
+}
+
+.hero-actions a:focus-visible {
+    outline-color: #fff;
+}
+
+.hero-brands {
+    display: grid;
+    align-content: center;
+    gap: 14px;
+    padding: clamp(24px, 3.5vw, 43px);
+}
+
+.hero-brands h2 {
+    margin: 0;
+    color: #e2ebf2;
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+}
+
+.brands-eyebrow {
+    margin-bottom: 8px;
+    color: #94a3b8;
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+.brand-logos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: clamp(6px, 1.2vw, 12px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.brand-tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border: 1px solid #d1dce5;
+    border-radius: 8px;
+    background: #e2eaf0;
+}
+
+.brand-tile img {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: var(--logo-width, 55%);
+    height: auto;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: multiply;
+}
+
+/* The artwork occupies different amounts of each square source image. */
+.logo-wide { --logo-width: 62%; }
+.logo-tall { --logo-width: 45%; }
+.logo-yamaha { --logo-width: 72%; }
+
+.brand-tile--text {
+    container-type: inline-size;
+    padding: 4px;
+    border: 1px dashed rgb(255 255 255 / 32%);
+    color: #cbd5e1;
+    background: transparent;
+}
+
+.brand-tile--text > span {
+    font-size: clamp(.625rem, 8.25cqi, .9rem);
+    line-height: 1.28;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.products {
+    border-block: 1px solid #e7edf2;
+    background: #f5f8fa;
+}
+
+.products .container,
+.about .container {
+    padding-block: clamp(34px, 5vw, 60px);
+}
+
+h2 {
+    margin-bottom: 22px;
+    font-size: clamp(1.75rem, 3vw, 2.375rem);
+    line-height: 1.15;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.product-item {
+    padding: 19px 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.product-item h3,
+.info-item h3 {
+    margin-bottom: 6px;
+    color: var(--blue);
+    font-size: 1rem;
+}
+
+.product-item p,
+.info-item p {
+    color: var(--muted);
+    font-size: .9375rem;
+    line-height: 1.55;
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 24px;
+    margin-bottom: 24px;
+}
+
+.info-item a {
+    color: var(--blue);
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.map {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.map iframe {
+    display: block;
+}
+
+.contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-call {
+    border-color: var(--line);
+    color: var(--blue);
+    background: #fff;
+}
+
+.btn-call:hover {
+    border-color: var(--blue);
+    background: #f5f8fa;
 }
 
 footer {
-  background: #2E6AA1;
-  color: white;
-  text-align: center;
-  padding: 5px 5px;
-  margin-top: 0px;
+    padding: 18px var(--gutter);
+    color: #e2ebf2;
+    background: #102d43;
+    text-align: center;
+    font-size: .8125rem;
 }
 
-footer p {
-  margin: 5px 0;
-  opacity: 0.9;
-}
-
-/* MOBILE RESPONSIVE */
-@media (max-width: 768px) {
-    
-    html {
-        scroll-padding-top: 140px;  /* More space for taller mobile header */
+@media (max-width: 860px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        border-radius: 14px;
     }
 
+    .hero-copy,
+    .hero-brands {
+        padding: 24px clamp(20px, 5vw, 32px);
+    }
 
-    /* HEADER / NAVBAR */
-    header {
-        flex-direction: column;
-        padding: 10px 15px;
-        gap: 15px;
-        align-items: center;
+    .hero-brands {
+        border-top: 1px solid rgb(255 255 255 / 16%);
+    }
+
+    .hero h1 {
+        font-size: clamp(1.75rem, 8vw, 2.25rem);
+    }
+
+    .hero-description {
+        margin-top: 15px;
+        font-size: .9375rem;
+    }
+
+    .hero-actions {
+        margin-top: 18px;
+    }
+}
+
+@media (max-width: 760px) {
+    :root {
+        --header-height: 62px;
     }
 
     .sot {
-        height: 80px;  /* Smaller logo on mobile */
-  }
-  
-  #nav-bar {
-        display: flex;
-        flex-direction: row;
-        gap: 15px;
-        justify-content: center;
-  }
-  
-  .nav-link {
-        font-size: 14px;
+        height: clamp(48px, 14vw, 56px);
+    }
+
+    .nav-link {
+        font-size: .8125rem;
+    }
+
+    .map iframe {
+        height: 300px;
+    }
+}
+
+@media (max-width: 540px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 460px) {
+    #nav-bar {
+        gap: 10px;
+    }
+
+    .nav-home {
+        display: none;
+    }
+
+    .nav-message {
+        padding-inline: 8px;
+        font-size: .8125rem;
+    }
+
+    .contact-info {
+        grid-template-columns: 1fr;
+    }
+
+    .product-item {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 350px) {
+    .brand-tile--text {
         padding: 2px;
-  }
-  
-  /* HERO SECTION */
-  .hero {
-      padding-top: 140px;  /* More space for taller mobile header */
-  }
-  
-  .hero h1 {
-      font-size: 1.8rem;
-  }
-  
-  .hero h2 {
-      font-size: 1.2rem;
-  }
-  
-  /* BRAND LOGOS */
-  .brand-logos {
-      flex-direction: column;
-      gap: 20px;
-  }
-  
-  .logo-honda { height: 60px; }
-  .logo-yamaha { height: 100px; }
-  .logo-kawasaki { height: 70px; }
-  .logo-suzuki { height: 50px; }
-  
-  /* CONTAINER */
-  .container {
-      padding: 30px 20px;
-  }
-  
-  /* PRODUCTS SECTION */
-  .products {
-      padding: 40px 15px;
-  }
-  
-  .products h2 {
-      font-size: 1.5rem;
-      margin-bottom: 30px;
-  }
-  
-  .product-grid {
-      grid-template-columns: 1fr;  /* Single column on mobile */
-      gap: 20px;
-  }
-  
-  .product-item {
-      padding: 25px 20px;
-  }
-  
-  /* CONTACT SECTION */
-  .contact {
-      padding: 40px 15px;
-  }
-  
-  .contact h2 {
-      font-size: 1.5rem;
-  }
-  
-  .contact-info {
-      flex-direction: column;
-      gap: 30px;
-      margin-top: 30px;
-      margin-bottom: 30px;
-  }
-  
-  .info-item {
-      min-width: 100%;
-  }
-  
-  /* MAP */
-  .map iframe {
-      height: 300px;  /* Shorter on mobile */
-  }
-  
-  /* CONTACT BUTTONS */
-  .contact-buttons {
-      flex-direction: column;
-      gap: 15px;
-  }
-  
-  .btn {
-      width: 100%;
-      text-align: center;
-  }
-  
-  /* FOOTER */
-  footer {
-      padding: 20px 15px;
-      font-size: 0.9rem;
-  }
+    }
+
+    .brand-tile--text > span {
+        line-height: 1.1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
